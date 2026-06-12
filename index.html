@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎂 생신 축하드립니다!</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #f7eef8;
+  --shadow-out: 8px 8px 22px #ddc8e8, -8px -8px 22px #ffffff;
+}
+
+body {
+  font-family: 'Noto Serif KR', serif;
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+#confetti-canvas {
+  position: fixed; top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none; z-index: 9999;
+}
+
+/* 배경 이미지 공간 */
+#bg-image {
+  position: fixed; top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-image: url('face2.png');
+  background-size: cover;
+  background-position: center;
+  opacity: 0; pointer-events: none; z-index: 0;
+  transition: opacity 1.4s ease;
+}
+#bg-image.visible { opacity: 0.05; } /* 전체 배경은 더 은은하게 조정 */
+
+.step {
+  position: fixed; top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.7s ease; z-index: 10;
+}
+.step.active { opacity: 1; pointer-events: all; }
+.step.fade-out { opacity: 0; pointer-events: none; }
+
+/* ============================
+   STEP 1 — CAKE & CANDLE
+   ============================ */
+.cake-scene {
+  display: flex; flex-direction: column;
+  align-items: center; position: relative;
+}
+
+.candle-wrapper {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center;
+  cursor: pointer; z-index: 5; 
+  margin-bottom: -72px; 
+}
+
+.candle-tip {
+  position: absolute;
+  left: calc(100% + 14px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.92);
+  border: 1.5px solid rgba(220,170,220,0.5);
+  border-radius: 14px;
+  padding: 7px 13px;
+  font-size: 12px;
+  color: #7a5a8a;
+  white-space: nowrap;
+  box-shadow: 3px 3px 12px rgba(180,120,200,0.18);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 500;
+  animation: tip-blink 2s ease-in-out infinite;
+  pointer-events: none;
+}
+.candle-tip::before {
+  content: '';
+  position: absolute;
+  right: 100%; top: 50%;
+  transform: translateY(-50%);
+  border: 6px solid transparent;
+  border-right-color: rgba(255,255,255,0.92);
+}
+@keyframes tip-blink {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.flame-group {
+  position: relative; width: 28px; height: 44px;
+  margin-bottom: -2px;
+  transition: opacity 0.1s ease, transform 0.1s ease;
+}
+.flame {
+  position: absolute; bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 20px; height: 32px;
+  background: radial-gradient(ellipse at 50% 85%, #fff9c4, #ffb300 45%, #ff6f00 80%, transparent);
+  border-radius: 50% 50% 28% 28%;
+  animation: flicker 0.75s ease-in-out infinite alternate;
+}
+.flame-inner {
+  position: absolute; bottom: 4px; left: 50%;
+  transform: translateX(-50%);
+  width: 9px; height: 16px;
+  background: radial-gradient(ellipse at 50% 80%, #ffffff, #fffde0);
+  border-radius: 50% 50% 28% 28%;
+}
+.flame-glow {
+  position: absolute; bottom: -6px; left: 50%;
+  transform: translateX(-50%);
+  width: 36px; height: 22px;
+  background: radial-gradient(ellipse, rgba(255,210,60,0.55), transparent 70%);
+  animation: glow-pulse 0.75s ease-in-out infinite alternate;
+}
+@keyframes flicker {
+  0%   { transform: translateX(-50%) scaleX(1)    scaleY(1)    rotate(-1.5deg); }
+  30%  { transform: translateX(-50%) scaleX(0.9)  scaleY(1.07) rotate(2deg); }
+  60%  { transform: translateX(-50%) scaleX(1.07) scaleY(0.95) rotate(-0.5deg); }
+  100% { transform: translateX(-50%) scaleX(0.95) scaleY(1.05) rotate(1.5deg); }
+}
+@keyframes glow-pulse {
+  from { opacity: 0.55; transform: translateX(-50%) scale(1); }
+  to   { opacity: 1;    transform: translateX(-50%) scale(1.25); }
+}
+.candle-wick {
+  width: 3px; height: 9px;
+  background: #3a2020; border-radius: 2px; margin-bottom: -1px;
+}
+.candle-body {
+  width: 16px; height: 56px;
+  background: linear-gradient(160deg, #ffd6e8 0%, #ffaad0 50%, #ff80b4 100%);
+  border-radius: 4px;
+  box-shadow: var(--shadow-out), inset 1px 0 4px rgba(255,255,255,0.55);
+  position: relative; overflow: hidden;
+}
+.candle-body::after {
+  content: '';
+  position: absolute; top: 0; left: 3px;
+  width: 3px; height: 100%;
+  background: rgba(255,255,255,0.38); border-radius: 2px;
+}
+
+/* CAKE SVG */
+.cake-body {
+  display: flex; flex-direction: column; align-items: center;
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.cake-body.blow-out { opacity: 0; transform: scale(0.88) translateY(24px); }
+.cake-svg-wrap {
+  filter: drop-shadow(0 14px 32px rgba(180,80,160,0.22));
+}
+
+/* ============================
+   STEP 2 — ENVELOPE
+   ============================ */
+.step2-guide {
+  font-size: 15px;
+  color: rgba(90,60,110,0.5);
+  margin-bottom: 32px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  animation: tip-blink 2s ease-in-out infinite;
+}
+
+.envelope-wrapper {
+  position: relative; cursor: pointer;
+  transform-origin: center; user-select: none;
+}
+.env-body {
+  width: 210px; height: 148px;
+  background: linear-gradient(155deg, #fff4fc 0%, #fcddf0 100%);
+  border-radius: 18px;
+  box-shadow: var(--shadow-out);
+  position: relative; overflow: hidden;
+}
+.env-body svg {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  overflow: visible;
+}
+.env-seal {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -15%);
+  font-size: 30px; z-index: 4;
+}
+
+@keyframes env-dodge {
+  0%   { transform: translate(0,0) rotate(0deg); }
+  18%  { transform: translate(90px,-45px) rotate(10deg); }
+  38%  { transform: translate(-75px, 35px) rotate(-8deg); }
+  58%  { transform: translate(55px, 55px) rotate(6deg); }
+  78%  { transform: translate(-38px,-22px) rotate(-4deg); }
+  100% { transform: translate(0,0) rotate(0deg); }
+}
+.envelope-wrapper.dodging {
+  animation: env-dodge 0.95s cubic-bezier(0.4,0,0.2,1) forwards;
+  pointer-events: none;
+}
+@keyframes fly-in {
+  0%   { transform: translateX(-130vw) rotate(-18deg); opacity: 0; }
+  68%  { transform: translateX(12px) rotate(3deg); opacity: 1; }
+  84%  { transform: translateX(-7px) rotate(-1deg); }
+  100% { transform: translateX(0) rotate(0deg); opacity: 1; }
+}
+.envelope-wrapper.fly-in-anim {
+  animation: fly-in 0.95s cubic-bezier(0.25,0.46,0.45,0.94) forwards;
+}
+
+/* ============================
+   STEP 3 — LETTER (HIP)
+   ============================ */
+#step3 {
+  overflow-y: auto; overflow-x: hidden;
+  justify-content: flex-start;
+  padding: 0;
+  background: transparent;
+}
+
+.letter-backdrop {
+  position: relative;
+  width: 100vw; min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 0 20px 40px;
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 1s ease, transform 1s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.letter-backdrop.open { opacity: 1; transform: translateY(0); }
+
+/* 마스킹 테이프 */
+.tape {
+  width: 100vw;
+  padding: 11px 0;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+  background: repeating-linear-gradient(
+    -3deg,
+    rgba(255,235,110,0.72) 0px, rgba(255,218,70,0.68) 5px,
+    rgba(255,200,50,0.62) 11px, rgba(255,228,95,0.7) 17px
+  );
+  border-top: 1.5px solid rgba(190,140,0,0.18);
+  border-bottom: 1.5px solid rgba(190,140,0,0.18);
+}
+.tape-text {
+  white-space: nowrap;
+  animation: tape-scroll 14s linear infinite;
+  font-size: 12.5px; font-weight: 700;
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: 0.12em;
+  color: rgba(110,72,0,0.7);
+}
+@keyframes tape-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Letter card - 배경에 face2 사진을 흐릿하고 허옇게 투명도 주어 삽입 */
+.letter-card {
+  width: min(560px, 92vw);
+  background-color: rgba(255, 252, 255, 0.95);
+  background-image: linear-gradient(rgba(255, 252, 255, 0.85), rgba(255, 252, 255, 0.85)), url('face2.PNG');
+  background-size: cover;
+  background-position: center;
+  border-radius: 0;
+  position: relative;
+  padding: 52px 44px 56px;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 0;
+  box-shadow:
+    0 0 0 1px rgba(200,160,220,0.15),
+    0 24px 80px rgba(160,80,200,0.12),
+    0 4px 20px rgba(200,150,230,0.1);
+  flex-shrink: 0;
+}
+
+/* 유선지 가로선 효과 */
+.letter-card::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0px, transparent 39px,
+    rgba(180,150,210,0.09) 39px, rgba(180,150,210,0.09) 40px
+  );
+  pointer-events: none; border-radius: inherit;
+}
+
+/* 편지지 좌측 붉은 마진선 */
+.letter-card::before {
+  content: '';
+  position: absolute; top: 0; bottom: 0; left: 52px;
+  width: 1.5px;
+  background: rgba(255,160,180,0.3);
+  pointer-events: none;
+}
+
+.letter-stickers {
+  display: flex; gap: 20px;
+  margin-bottom: 32px;
+  position: relative; z-index: 2;
+  font-size: 26px;
+  filter: drop-shadow(0 2px 6px rgba(200,100,180,0.2));
+}
+
+/* 메인 축하 메시지 - 요청대로 크기를 한 단계 줄여서 정돈함 */
+.letter-main {
+  font-family: 'Noto Serif KR', serif;
+  font-weight: 900;
+  font-size: clamp(18px, 3.8vw, 28px); /* 축소 조정 */
+  color: #2a1a3e;
+  text-align: center;
+  line-height: 1.95;
+  letter-spacing: 0.22em;
+  word-spacing: 0.1em;
+  position: relative; z-index: 2;
+  white-space: pre-line;
+}
+
+.letter-soju-deco {
+  margin-top: 24px;
+  font-size: 28px;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  position: relative; z-index: 2;
+  filter: drop-shadow(0 2px 4px rgba(0,100,50,0.15));
+}
+
+.letter-bottom-deco {
+  margin-top: 36px;
+  display: flex; align-items: center; gap: 16px;
+  position: relative; z-index: 2;
+}
+.letter-line {
+  height: 1px; width: 60px;
+  background: linear-gradient(90deg, transparent, rgba(200,150,230,0.4), transparent);
+}
+.letter-dot-row { display: flex; gap: 6px; }
+.letter-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+}
+
+/* Envelope opening overlay */
+.envelope-opening {
+  position: fixed; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 200; pointer-events: none; opacity: 0;
+}
+.envelope-opening.animating {
+  animation: env-open-anim 1.1s ease forwards;
+}
+@keyframes env-open-anim {
+  0%   { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+  38%  { opacity: 1; transform: translate(-50%,-50%) scale(1.18); }
+  100% { opacity: 0; transform: translate(-50%,-50%) scale(2.8); }
+}
+
+.floating-star {
+  position: fixed; font-size: 22px;
+  pointer-events: none; z-index: 50;
+  animation: float-away 2.8s ease-out forwards;
+}
+@keyframes float-away {
+  0%   { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-220px) scale(0.2); }
+}
+
+@media (max-width: 500px) {
+  .letter-card { padding: 38px 24px 44px; }
+  .letter-card::before { left: 30px; }
+  .letter-main { font-size: 18px; letter-spacing: 0.14em; }
+}
+</style>
+</head>
+<body>
+
+<div id="bg-image"></div>
+<canvas id="confetti-canvas"></canvas>
+
+<div class="step active" id="step1">
+  <div class="cake-scene">
+    <div class="candle-wrapper" id="candle-click-area" onclick="blowCandle()">
+      <div class="candle-tip">🕯️ 클릭하여 불을 꺼주세요!</div>
+      <div class="flame-group" id="flame-group">
+        <div class="flame-glow"></div>
+        <div class="flame"></div>
+        <div class="flame-inner"></div>
+      </div>
+      <div class="candle-wick"></div>
+      <div class="candle-body"></div>
+    </div>
+
+    <div class="cake-body" id="cake-body">
+      <div class="cake-svg-wrap">
+        <svg width="240" height="230" viewBox="0 0 240 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="120" cy="218" rx="108" ry="12" fill="#eeddf8"/>
+          <ellipse cx="120" cy="214" rx="102" ry="9" fill="#f5eaff"/>
+
+          <rect x="22" y="160" width="196" height="54" rx="14" fill="#fce4f4"/>
+          <rect x="22" y="160" width="196" height="54" rx="14" fill="url(#grad_bot)"/>
+          <text x="54"  y="193" font-size="17" text-anchor="middle">🍓</text>
+          <text x="120" y="193" font-size="17" text-anchor="middle">🍰</text>
+          <text x="186" y="193" font-size="17" text-anchor="middle">🍓</text>
+
+          <ellipse cx="48"  cy="160" rx="16" ry="9" fill="#fff0f8"/>
+          <ellipse cx="80"  cy="160" rx="16" ry="9" fill="#fff0f8"/>
+          <ellipse cx="112" cy="160" rx="16" ry="9" fill="#fff0f8"/>
+          <ellipse cx="144" cy="160" rx="16" ry="9" fill="#fff0f8"/>
+          <ellipse cx="176" cy="160" rx="16" ry="9" fill="#fff0f8"/>
+          <ellipse cx="207" cy="160" rx="13" ry="8" fill="#fff0f8"/>
+
+          <rect x="36" y="110" width="168" height="52" rx="12" fill="#fde8f8"/>
+          <rect x="36" y="110" width="168" height="52" rx="12" fill="url(#grad_mid)"/>
+          <circle cx="72"  cy="136" r="6" fill="#ffb8d8" opacity=".8"/>
+          <circle cx="96"  cy="136" r="6" fill="#c8f0e0" opacity=".8"/>
+          <circle cx="120" cy="136" r="6" fill="#fdf0b0" opacity=".8"/>
+          <circle cx="144" cy="136" r="6" fill="#b8d8ff" opacity=".8"/>
+          <circle cx="168" cy="136" r="6" fill="#e8c8f8" opacity=".8"/>
+
+          <ellipse cx="58"  cy="110" rx="15" ry="8" fill="#fff4fd"/>
+          <ellipse cx="88"  cy="110" rx="15" ry="8" fill="#fff4fd"/>
+          <ellipse cx="118" cy="110" rx="15" ry="8" fill="#fff4fd"/>
+          <ellipse cx="144" cy="110" rx="15" ry="8" fill="#fff4fd"/>
+          <ellipse cx="178" cy="110" rx="14" ry="8" fill="#fff4fd"/>
+
+          <rect x="54" y="66" width="132" height="46" rx="12" fill="#fce8f8"/>
+          <rect x="54" y="66" width="132" height="46" rx="12" fill="url(#grad_top)"/>
+          <text x="82"  y="96" font-size="14" text-anchor="middle">✨</text>
+          <text x="120" y="96" font-size="14" text-anchor="middle">🎀</text>
+          <text x="158" y="96" font-size="14" text-anchor="middle">✨</text>
+
+          <ellipse cx="76"  cy="66" rx="14" ry="7" fill="#fff8fe"/>
+          <ellipse cx="104" cy="66" rx="14" ry="7" fill="#fff8fe"/>
+          <ellipse cx="132" cy="66" rx="14" ry="7" fill="#fff8fe"/>
+          <ellipse cx="160" cy="66" rx="13" ry="7" fill="#fff8fe"/>
+
+          <ellipse cx="120" cy="66" rx="8" ry="4" fill="#f5d0f0" opacity=".6"/>
+
+          <defs>
+            <linearGradient id="grad_bot" x1="22" y1="160" x2="218" y2="214" gradientUnits="userSpaceOnUse">
+              <stop offset="0%"   stop-color="#fce4f4" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#f0b8e8" stop-opacity="0.35"/>
+            </linearGradient>
+            <linearGradient id="grad_mid" x1="36" y1="110" x2="204" y2="162" gradientUnits="userSpaceOnUse">
+              <stop offset="0%"   stop-color="#fde8f8" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#e8a8f0" stop-opacity="0.3"/>
+            </linearGradient>
+            <linearGradient id="grad_top" x1="54" y1="66" x2="186" y2="112" gradientUnits="userSpaceOnUse">
+              <stop offset="0%"   stop-color="#fce8f8" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#e0a0f0" stop-opacity="0.3"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="step" id="step2">
+  <p class="step2-guide">✉️ 편지를 클릭해주세요!</p>
+  <div class="envelope-wrapper" id="envelope-wrapper" onclick="handleEnvelopeClick()">
+    <div class="env-body">
+      <svg viewBox="0 0 210 148" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0;width:100%;height:100%;overflow:visible;">
+        <polygon points="0,0 0,148 105,74" fill="rgba(249,198,216,0.38)"/>
+        <polygon points="210,0 210,148 105,74" fill="rgba(232,213,245,0.38)"/>
+        <polygon points="0,148 210,148 105,74" fill="rgba(200,220,255,0.3)"/>
+        <polygon points="0,0 210,0 105,80" fill="rgba(249,198,216,0.55)"/>
+      </svg>
+      <div class="env-seal">💝</div>
+    </div>
+  </div>
+</div>
+
+<div class="step" id="step3">
+  <div class="letter-backdrop" id="letter-backdrop">
+    <div class="tape">
+      <div class="tape-text" id="tape-top-text"></div>
+    </div>
+
+    <div class="letter-card">
+      <div class="letter-stickers">
+        <span>🌸</span><span>🎀</span><span>🌸</span>
+      </div>
+
+      <div class="letter-main">맛임금님,<br>생신을 축하드리옵니다..</div>
+
+      <div class="letter-soju-deco">🍾 🍶 🥂</div>
+
+      <div class="letter-bottom-deco">
+        <div class="letter-line"></div>
+        <div class="letter-dot-row">
+          <div class="letter-dot" style="background:#ffb8d8;"></div>
+          <div class="letter-dot" style="background:#c8f0e0;"></div>
+          <div class="letter-dot" style="background:#fdf0b0;"></div>
+          <div class="letter-dot" style="background:#b8d0ff;"></div>
+          <div class="letter-dot" style="background:#e8c8f8;"></div>
+        </div>
+        <div class="letter-line" style="transform:scaleX(-1);"></div>
+      </div>
+    </div>
+
+    <div class="tape">
+      <div class="tape-text" id="tape-bottom-text"></div>
+    </div>
+  </div>
+</div>
+
+<div class="envelope-opening" id="env-open-overlay">
+  <div style="width:210px;height:148px;border-radius:18px;background:linear-gradient(155deg,#fff4fc,#fcddf0);box-shadow:8px 8px 22px #ddc8e8,-8px -8px 22px #fff;position:relative;overflow:hidden;">
+    <svg viewBox="0 0 210 148" style="position:absolute;top:0;left:0;width:100%;height:100%;">
+      <polygon points="0,0 0,148 105,74" fill="rgba(249,198,216,0.38)"/>
+      <polygon points="210,0 210,148 105,74" fill="rgba(232,213,245,0.38)"/>
+      <polygon points="0,148 210,148 105,74" fill="rgba(200,220,255,0.3)"/>
+      <polygon points="0,0 210,0 105,80" fill="rgba(249,198,216,0.55)"/>
+    </svg>
+    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-15%);font-size:30px;z-index:4;">💝</div>
+  </div>
+</div>
+
+<script>
+// ===== TAPE TEXT =====
+const t1 = '  3N번째 B-DAY  🎂  3N번째 B-DAY  🌸  3N번째 B-DAY  🎀  3N번째 B-DAY  ✨  ';
+document.getElementById('tape-top-text').textContent = t1.repeat(6);
+document.getElementById('tape-bottom-text').textContent = t1.repeat(6);
+
+// ===== STEP 1: BLOW CANDLE =====
+let candleBlown = false;
+function blowCandle() {
+  if (candleBlown) return;
+  candleBlown = true;
+
+  document.querySelector('.candle-tip').style.opacity = '0';
+  document.querySelector('.candle-tip').style.transition = 'opacity 0.2s';
+
+  const fg = document.getElementById('flame-group');
+  fg.style.opacity = '0'; 
+  fg.style.transform = 'scale(0)';
+
+  setTimeout(() => {
+    document.getElementById('cake-body').classList.add('blow-out');
+    const cw = document.getElementById('candle-click-area');
+    cw.style.transition = 'opacity 0.5s, transform 0.5s';
+    cw.style.opacity = '0'; cw.style.transform = 'translateY(15px)';
+  }, 300);
+
+  setTimeout(() => goToStep(1, 2), 1000);
+}
+
+// ===== STEP 2: ENVELOPE DODGE =====
+let dodgeCount = 0;
+let envelopeReady = false;
+
+function goToStep2() {
+  const w = document.getElementById('envelope-wrapper');
+  w.classList.add('fly-in-anim');
+  setTimeout(() => {
+    w.classList.remove('fly-in-anim');
+    dodgeCount = 0;
+    setTimeout(() => { envelopeReady = true; }, 150);
+  }, 950);
+}
+
+function handleEnvelopeClick() {
+  if (!envelopeReady) return;
+
+  if (dodgeCount < 2) {
+    dodgeCount++;
+    envelopeReady = false;
+    const w = document.getElementById('envelope-wrapper');
+    w.classList.add('dodging');
+    setTimeout(() => {
+      w.classList.remove('dodging');
+      w.style.transform = '';
+      envelopeReady = true;
+    }, 980);
+  } else {
+    openEnvelope();
+  }
+}
+
+function openEnvelope() {
+  envelopeReady = false;
+  const overlay = document.getElementById('env-open-overlay');
+  overlay.style.opacity = '1';
+  overlay.classList.add('animating');
+  spawnStars();
+
+  setTimeout(() => {
+    goToStep(2, 3);
+    overlay.classList.remove('animating');
+    overlay.style.opacity = '0';
+    document.getElementById('bg-image').classList.add('visible');
+
+    setTimeout(() => {
+      document.getElementById('letter-backdrop').classList.add('open');
+      setTimeout(() => launchConfetti(), 350);
+      setTimeout(() => launchConfetti(), 800);
+      setTimeout(() => launchConfetti(), 1300);
+      setTimeout(() => launchConfetti(), 1900);
+    }, 180);
+  }, 1050);
+}
+
+// ===== STEP TRANSITIONS =====
+function goToStep(from, to) {
+  const f = document.getElementById('step' + from);
+  const t = document.getElementById('step' + to);
+  f.classList.add('fade-out'); f.classList.remove('active');
+  setTimeout(() => {
+    f.style.display = 'none';
+    t.classList.add('active');
+    if (to === 2) goToStep2();
+  }, 700);
+}
+
+// ===== FLOATING STARS =====
+function spawnStars() {
+  ['⭐','✨','🌟','💫','🎉','🌸','💖','🎊'].forEach((e, i) => {
+    setTimeout(() => {
+      const s = document.createElement('div');
+      s.className = 'floating-star';
+      s.textContent = e;
+      s.style.left = (20 + Math.random() * 60) + 'vw';
+      s.style.top  = (25 + Math.random() * 40) + 'vh';
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 3000);
+    }, i * 100);
+  });
+}
+
+// ===== CONFETTI =====
+const cc = document.getElementById('confetti-canvas');
+const cx = cc.getContext('2d');
+let particles = [];
+let animId = null;
+
+function resize() { cc.width = innerWidth; cc.height = innerHeight; }
+resize(); window.addEventListener('resize', resize);
+
+const COLS = ['#ff85b3','#ffb347','#87e0b0','#74b9ff','#a29bfe',
+              '#fd79a8','#fdcb6e','#55efc4','#f9c6d8','#e8d5f5',
+              '#c8f0e8','#fdf0b8','#b2d8ff','#ffcce8'];
+const SHP  = ['circle','rect','tri'];
+
+function launchConfetti() {
+  for (let i = 0; i < 130; i++) {
+    particles.push({
+      x: Math.random() * cc.width, y: -20 - Math.random() * 50,
+      vx: (Math.random() - 0.5) * 7, vy: 3.5 + Math.random() * 5,
+      rot: Math.random() * 360, rotV: (Math.random() - 0.5) * 9,
+      size: 6 + Math.random() * 10,
+      color: COLS[Math.floor(Math.random() * COLS.length)],
+      shape: SHP[Math.floor(Math.random() * SHP.length)],
+      life: 1, decay: 0.007 + Math.random() * 0.006,
+      wob: Math.random() * Math.PI * 2,
+      wobS: 0.05 + Math.random() * 0.05
+    });
+  }
+  if (!animId) animConf();
+}
+
+function animConf() {
+  cx.clearRect(0, 0, cc.width, cc.height);
+  particles = particles.filter(p => p.life > 0);
+  if (!particles.length) { animId = null; return; }
+  particles.forEach(p => {
+    p.wob += p.wobS; p.x += p.vx + Math.sin(p.wob) * 1.6;
+    p.y += p.vy; p.vy += 0.09; p.rot += p.rotV; p.life -= p.decay;
+    cx.save(); cx.globalAlpha = p.life;
+    cx.translate(p.x, p.y); cx.rotate(p.rot * Math.PI / 180);
+    cx.fillStyle = p.color;
+    if (p.shape === 'circle') {
+      cx.beginPath(); cx.arc(0,0,p.size/2,0,Math.PI*2); cx.fill();
+    } else if (p.shape === 'rect') {
+      cx.fillRect(-p.size/2, -p.size/4, p.size, p.size/2);
+    } else {
+      cx.beginPath(); cx.moveTo(0,-p.size/2);
+      cx.lineTo(p.size/2,p.size/2); cx.lineTo(-p.size/2,p.size/2);
+      cx.closePath(); cx.fill();
+    }
+    cx.restore();
+  });
+  animId = requestAnimationFrame(animConf);
+}
+</script>
+</body>
+</html>
