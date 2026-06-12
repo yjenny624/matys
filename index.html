@@ -36,13 +36,13 @@ body {
 #bg-image {
   position: fixed; top: 0; left: 0;
   width: 100%; height: 100%;
-  background-image: url('face2.png');
+  background-image: url('face2.PNG');
   background-size: cover;
   background-position: center;
   opacity: 0; pointer-events: none; z-index: 0;
   transition: opacity 1.4s ease;
 }
-#bg-image.visible { opacity: 0.05; } /* 전체 배경은 더 은은하게 조정 */
+#bg-image.visible { opacity: 0.05; }
 
 .step {
   position: fixed; top: 0; left: 0;
@@ -272,13 +272,15 @@ body {
   100% { transform: translateX(-50%); }
 }
 
-/* Letter card - 배경에 face2 사진을 흐릿하고 허옇게 투명도 주어 삽입 */
+/* Letter card - 사진이 상하좌우 여백을 두고 정중앙에 쏙 들어오도록 수정 */
 .letter-card {
   width: min(560px, 92vw);
   background-color: rgba(255, 252, 255, 0.95);
-  background-image: linear-gradient(rgba(255, 252, 255, 0.85), rgba(255, 252, 255, 0.85)), url('face2.PNG');
-  background-size: cover;
-  background-position: center;
+  /*contain 속성으로 이미지가 잘리지 않고 상하좌우 여백에 맞춰 원본 전체가 다 보이도록 세팅*/
+  background-image: linear-gradient(rgba(255, 252, 255, 0.82), rgba(255, 252, 255, 0.82)), url('face2.PNG');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center 55%; 
   border-radius: 0;
   position: relative;
   padding: 52px 44px 56px;
@@ -320,11 +322,10 @@ body {
   filter: drop-shadow(0 2px 6px rgba(200,100,180,0.2));
 }
 
-/* 메인 축하 메시지 - 요청대로 크기를 한 단계 줄여서 정돈함 */
 .letter-main {
   font-family: 'Noto Serif KR', serif;
   font-weight: 900;
-  font-size: clamp(18px, 3.8vw, 28px); /* 축소 조정 */
+  font-size: clamp(18px, 3.8vw, 28px);
   color: #2a1a3e;
   text-align: center;
   line-height: 1.95;
@@ -372,333 +373,4 @@ body {
   100% { opacity: 0; transform: translate(-50%,-50%) scale(2.8); }
 }
 
-.floating-star {
-  position: fixed; font-size: 22px;
-  pointer-events: none; z-index: 50;
-  animation: float-away 2.8s ease-out forwards;
-}
-@keyframes float-away {
-  0%   { opacity: 1; transform: translateY(0) scale(1); }
-  100% { opacity: 0; transform: translateY(-220px) scale(0.2); }
-}
-
-@media (max-width: 500px) {
-  .letter-card { padding: 38px 24px 44px; }
-  .letter-card::before { left: 30px; }
-  .letter-main { font-size: 18px; letter-spacing: 0.14em; }
-}
-</style>
-</head>
-<body>
-
-<div id="bg-image"></div>
-<canvas id="confetti-canvas"></canvas>
-
-<div class="step active" id="step1">
-  <div class="cake-scene">
-    <div class="candle-wrapper" id="candle-click-area" onclick="blowCandle()">
-      <div class="candle-tip">🕯️ 클릭하여 불을 꺼주세요!</div>
-      <div class="flame-group" id="flame-group">
-        <div class="flame-glow"></div>
-        <div class="flame"></div>
-        <div class="flame-inner"></div>
-      </div>
-      <div class="candle-wick"></div>
-      <div class="candle-body"></div>
-    </div>
-
-    <div class="cake-body" id="cake-body">
-      <div class="cake-svg-wrap">
-        <svg width="240" height="230" viewBox="0 0 240 230" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="120" cy="218" rx="108" ry="12" fill="#eeddf8"/>
-          <ellipse cx="120" cy="214" rx="102" ry="9" fill="#f5eaff"/>
-
-          <rect x="22" y="160" width="196" height="54" rx="14" fill="#fce4f4"/>
-          <rect x="22" y="160" width="196" height="54" rx="14" fill="url(#grad_bot)"/>
-          <text x="54"  y="193" font-size="17" text-anchor="middle">🍓</text>
-          <text x="120" y="193" font-size="17" text-anchor="middle">🍰</text>
-          <text x="186" y="193" font-size="17" text-anchor="middle">🍓</text>
-
-          <ellipse cx="48"  cy="160" rx="16" ry="9" fill="#fff0f8"/>
-          <ellipse cx="80"  cy="160" rx="16" ry="9" fill="#fff0f8"/>
-          <ellipse cx="112" cy="160" rx="16" ry="9" fill="#fff0f8"/>
-          <ellipse cx="144" cy="160" rx="16" ry="9" fill="#fff0f8"/>
-          <ellipse cx="176" cy="160" rx="16" ry="9" fill="#fff0f8"/>
-          <ellipse cx="207" cy="160" rx="13" ry="8" fill="#fff0f8"/>
-
-          <rect x="36" y="110" width="168" height="52" rx="12" fill="#fde8f8"/>
-          <rect x="36" y="110" width="168" height="52" rx="12" fill="url(#grad_mid)"/>
-          <circle cx="72"  cy="136" r="6" fill="#ffb8d8" opacity=".8"/>
-          <circle cx="96"  cy="136" r="6" fill="#c8f0e0" opacity=".8"/>
-          <circle cx="120" cy="136" r="6" fill="#fdf0b0" opacity=".8"/>
-          <circle cx="144" cy="136" r="6" fill="#b8d8ff" opacity=".8"/>
-          <circle cx="168" cy="136" r="6" fill="#e8c8f8" opacity=".8"/>
-
-          <ellipse cx="58"  cy="110" rx="15" ry="8" fill="#fff4fd"/>
-          <ellipse cx="88"  cy="110" rx="15" ry="8" fill="#fff4fd"/>
-          <ellipse cx="118" cy="110" rx="15" ry="8" fill="#fff4fd"/>
-          <ellipse cx="144" cy="110" rx="15" ry="8" fill="#fff4fd"/>
-          <ellipse cx="178" cy="110" rx="14" ry="8" fill="#fff4fd"/>
-
-          <rect x="54" y="66" width="132" height="46" rx="12" fill="#fce8f8"/>
-          <rect x="54" y="66" width="132" height="46" rx="12" fill="url(#grad_top)"/>
-          <text x="82"  y="96" font-size="14" text-anchor="middle">✨</text>
-          <text x="120" y="96" font-size="14" text-anchor="middle">🎀</text>
-          <text x="158" y="96" font-size="14" text-anchor="middle">✨</text>
-
-          <ellipse cx="76"  cy="66" rx="14" ry="7" fill="#fff8fe"/>
-          <ellipse cx="104" cy="66" rx="14" ry="7" fill="#fff8fe"/>
-          <ellipse cx="132" cy="66" rx="14" ry="7" fill="#fff8fe"/>
-          <ellipse cx="160" cy="66" rx="13" ry="7" fill="#fff8fe"/>
-
-          <ellipse cx="120" cy="66" rx="8" ry="4" fill="#f5d0f0" opacity=".6"/>
-
-          <defs>
-            <linearGradient id="grad_bot" x1="22" y1="160" x2="218" y2="214" gradientUnits="userSpaceOnUse">
-              <stop offset="0%"   stop-color="#fce4f4" stop-opacity="0"/>
-              <stop offset="100%" stop-color="#f0b8e8" stop-opacity="0.35"/>
-            </linearGradient>
-            <linearGradient id="grad_mid" x1="36" y1="110" x2="204" y2="162" gradientUnits="userSpaceOnUse">
-              <stop offset="0%"   stop-color="#fde8f8" stop-opacity="0"/>
-              <stop offset="100%" stop-color="#e8a8f0" stop-opacity="0.3"/>
-            </linearGradient>
-            <linearGradient id="grad_top" x1="54" y1="66" x2="186" y2="112" gradientUnits="userSpaceOnUse">
-              <stop offset="0%"   stop-color="#fce8f8" stop-opacity="0"/>
-              <stop offset="100%" stop-color="#e0a0f0" stop-opacity="0.3"/>
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="step" id="step2">
-  <p class="step2-guide">✉️ 편지를 클릭해주세요!</p>
-  <div class="envelope-wrapper" id="envelope-wrapper" onclick="handleEnvelopeClick()">
-    <div class="env-body">
-      <svg viewBox="0 0 210 148" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0;width:100%;height:100%;overflow:visible;">
-        <polygon points="0,0 0,148 105,74" fill="rgba(249,198,216,0.38)"/>
-        <polygon points="210,0 210,148 105,74" fill="rgba(232,213,245,0.38)"/>
-        <polygon points="0,148 210,148 105,74" fill="rgba(200,220,255,0.3)"/>
-        <polygon points="0,0 210,0 105,80" fill="rgba(249,198,216,0.55)"/>
-      </svg>
-      <div class="env-seal">💝</div>
-    </div>
-  </div>
-</div>
-
-<div class="step" id="step3">
-  <div class="letter-backdrop" id="letter-backdrop">
-    <div class="tape">
-      <div class="tape-text" id="tape-top-text"></div>
-    </div>
-
-    <div class="letter-card">
-      <div class="letter-stickers">
-        <span>🌸</span><span>🎀</span><span>🌸</span>
-      </div>
-
-      <div class="letter-main">맛임금님,<br>생신을 축하드리옵니다..</div>
-
-      <div class="letter-soju-deco">🍾 🍶 🥂</div>
-
-      <div class="letter-bottom-deco">
-        <div class="letter-line"></div>
-        <div class="letter-dot-row">
-          <div class="letter-dot" style="background:#ffb8d8;"></div>
-          <div class="letter-dot" style="background:#c8f0e0;"></div>
-          <div class="letter-dot" style="background:#fdf0b0;"></div>
-          <div class="letter-dot" style="background:#b8d0ff;"></div>
-          <div class="letter-dot" style="background:#e8c8f8;"></div>
-        </div>
-        <div class="letter-line" style="transform:scaleX(-1);"></div>
-      </div>
-    </div>
-
-    <div class="tape">
-      <div class="tape-text" id="tape-bottom-text"></div>
-    </div>
-  </div>
-</div>
-
-<div class="envelope-opening" id="env-open-overlay">
-  <div style="width:210px;height:148px;border-radius:18px;background:linear-gradient(155deg,#fff4fc,#fcddf0);box-shadow:8px 8px 22px #ddc8e8,-8px -8px 22px #fff;position:relative;overflow:hidden;">
-    <svg viewBox="0 0 210 148" style="position:absolute;top:0;left:0;width:100%;height:100%;">
-      <polygon points="0,0 0,148 105,74" fill="rgba(249,198,216,0.38)"/>
-      <polygon points="210,0 210,148 105,74" fill="rgba(232,213,245,0.38)"/>
-      <polygon points="0,148 210,148 105,74" fill="rgba(200,220,255,0.3)"/>
-      <polygon points="0,0 210,0 105,80" fill="rgba(249,198,216,0.55)"/>
-    </svg>
-    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-15%);font-size:30px;z-index:4;">💝</div>
-  </div>
-</div>
-
-<script>
-// ===== TAPE TEXT =====
-const t1 = '  3N번째 B-DAY  🎂  3N번째 B-DAY  🌸  3N번째 B-DAY  🎀  3N번째 B-DAY  ✨  ';
-document.getElementById('tape-top-text').textContent = t1.repeat(6);
-document.getElementById('tape-bottom-text').textContent = t1.repeat(6);
-
-// ===== STEP 1: BLOW CANDLE =====
-let candleBlown = false;
-function blowCandle() {
-  if (candleBlown) return;
-  candleBlown = true;
-
-  document.querySelector('.candle-tip').style.opacity = '0';
-  document.querySelector('.candle-tip').style.transition = 'opacity 0.2s';
-
-  const fg = document.getElementById('flame-group');
-  fg.style.opacity = '0'; 
-  fg.style.transform = 'scale(0)';
-
-  setTimeout(() => {
-    document.getElementById('cake-body').classList.add('blow-out');
-    const cw = document.getElementById('candle-click-area');
-    cw.style.transition = 'opacity 0.5s, transform 0.5s';
-    cw.style.opacity = '0'; cw.style.transform = 'translateY(15px)';
-  }, 300);
-
-  setTimeout(() => goToStep(1, 2), 1000);
-}
-
-// ===== STEP 2: ENVELOPE DODGE =====
-let dodgeCount = 0;
-let envelopeReady = false;
-
-function goToStep2() {
-  const w = document.getElementById('envelope-wrapper');
-  w.classList.add('fly-in-anim');
-  setTimeout(() => {
-    w.classList.remove('fly-in-anim');
-    dodgeCount = 0;
-    setTimeout(() => { envelopeReady = true; }, 150);
-  }, 950);
-}
-
-function handleEnvelopeClick() {
-  if (!envelopeReady) return;
-
-  if (dodgeCount < 2) {
-    dodgeCount++;
-    envelopeReady = false;
-    const w = document.getElementById('envelope-wrapper');
-    w.classList.add('dodging');
-    setTimeout(() => {
-      w.classList.remove('dodging');
-      w.style.transform = '';
-      envelopeReady = true;
-    }, 980);
-  } else {
-    openEnvelope();
-  }
-}
-
-function openEnvelope() {
-  envelopeReady = false;
-  const overlay = document.getElementById('env-open-overlay');
-  overlay.style.opacity = '1';
-  overlay.classList.add('animating');
-  spawnStars();
-
-  setTimeout(() => {
-    goToStep(2, 3);
-    overlay.classList.remove('animating');
-    overlay.style.opacity = '0';
-    document.getElementById('bg-image').classList.add('visible');
-
-    setTimeout(() => {
-      document.getElementById('letter-backdrop').classList.add('open');
-      setTimeout(() => launchConfetti(), 350);
-      setTimeout(() => launchConfetti(), 800);
-      setTimeout(() => launchConfetti(), 1300);
-      setTimeout(() => launchConfetti(), 1900);
-    }, 180);
-  }, 1050);
-}
-
-// ===== STEP TRANSITIONS =====
-function goToStep(from, to) {
-  const f = document.getElementById('step' + from);
-  const t = document.getElementById('step' + to);
-  f.classList.add('fade-out'); f.classList.remove('active');
-  setTimeout(() => {
-    f.style.display = 'none';
-    t.classList.add('active');
-    if (to === 2) goToStep2();
-  }, 700);
-}
-
-// ===== FLOATING STARS =====
-function spawnStars() {
-  ['⭐','✨','🌟','💫','🎉','🌸','💖','🎊'].forEach((e, i) => {
-    setTimeout(() => {
-      const s = document.createElement('div');
-      s.className = 'floating-star';
-      s.textContent = e;
-      s.style.left = (20 + Math.random() * 60) + 'vw';
-      s.style.top  = (25 + Math.random() * 40) + 'vh';
-      document.body.appendChild(s);
-      setTimeout(() => s.remove(), 3000);
-    }, i * 100);
-  });
-}
-
-// ===== CONFETTI =====
-const cc = document.getElementById('confetti-canvas');
-const cx = cc.getContext('2d');
-let particles = [];
-let animId = null;
-
-function resize() { cc.width = innerWidth; cc.height = innerHeight; }
-resize(); window.addEventListener('resize', resize);
-
-const COLS = ['#ff85b3','#ffb347','#87e0b0','#74b9ff','#a29bfe',
-              '#fd79a8','#fdcb6e','#55efc4','#f9c6d8','#e8d5f5',
-              '#c8f0e8','#fdf0b8','#b2d8ff','#ffcce8'];
-const SHP  = ['circle','rect','tri'];
-
-function launchConfetti() {
-  for (let i = 0; i < 130; i++) {
-    particles.push({
-      x: Math.random() * cc.width, y: -20 - Math.random() * 50,
-      vx: (Math.random() - 0.5) * 7, vy: 3.5 + Math.random() * 5,
-      rot: Math.random() * 360, rotV: (Math.random() - 0.5) * 9,
-      size: 6 + Math.random() * 10,
-      color: COLS[Math.floor(Math.random() * COLS.length)],
-      shape: SHP[Math.floor(Math.random() * SHP.length)],
-      life: 1, decay: 0.007 + Math.random() * 0.006,
-      wob: Math.random() * Math.PI * 2,
-      wobS: 0.05 + Math.random() * 0.05
-    });
-  }
-  if (!animId) animConf();
-}
-
-function animConf() {
-  cx.clearRect(0, 0, cc.width, cc.height);
-  particles = particles.filter(p => p.life > 0);
-  if (!particles.length) { animId = null; return; }
-  particles.forEach(p => {
-    p.wob += p.wobS; p.x += p.vx + Math.sin(p.wob) * 1.6;
-    p.y += p.vy; p.vy += 0.09; p.rot += p.rotV; p.life -= p.decay;
-    cx.save(); cx.globalAlpha = p.life;
-    cx.translate(p.x, p.y); cx.rotate(p.rot * Math.PI / 180);
-    cx.fillStyle = p.color;
-    if (p.shape === 'circle') {
-      cx.beginPath(); cx.arc(0,0,p.size/2,0,Math.PI*2); cx.fill();
-    } else if (p.shape === 'rect') {
-      cx.fillRect(-p.size/2, -p.size/4, p.size, p.size/2);
-    } else {
-      cx.beginPath(); cx.moveTo(0,-p.size/2);
-      cx.lineTo(p.size/2,p.size/2); cx.lineTo(-p.size/2,p.size/2);
-      cx.closePath(); cx.fill();
-    }
-    cx.restore();
-  });
-  animId = requestAnimationFrame(animConf);
-}
-</script>
-</body>
-</html>
+.floating-
